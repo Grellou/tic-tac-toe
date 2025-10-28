@@ -1,6 +1,6 @@
 const Gameboard = (function () {
   // Game board array
-  const board = ["", "", "O", "", "O", "", "O", "", ""];
+  const board = ["", "", "", "", "", "", "", "", ""];
 
   return {
     // Get current state of the board
@@ -31,8 +31,11 @@ const Gameboard = (function () {
 
     // Place a mark
     placeMark: function (index, mark) {
-      if (this.isCellEmpty(index) && index >= 0 && index <= 9) {
+      if (this.isCellEmpty(index) && index >= 0 && index <= 8) {
         board[index] = mark;
+        return true;
+      } else {
+        return false;
       }
     },
   };
@@ -93,7 +96,7 @@ const GameController = (function () {
         !Gameboard.isCellEmpty(winConditions[i][1]) &&
         !Gameboard.isCellEmpty(winConditions[i][2])
       ) {
-        // Check which player has winning mark
+        // Check which player has winning mark and declare winner
         if (Gameboard.getCell(winConditions[i][0]) === player1.getMark()) {
           winner = player1;
           console.log(`Winner is ${player1.getName()}`);
@@ -108,20 +111,86 @@ const GameController = (function () {
   }
 
   // Declare tie
-  function checkTie() { }
+  function checkTie() {
+    // Check if there is no winner
+    if (
+      getGameStatus().winner === null ||
+      getGameStatus().winner === undefined
+    ) {
+      // Check if board is full
+      if (!Gameboard.getBoard().includes("")) {
+        console.log("It's a tie!!");
+        gameOver = true;
+      }
+    }
+  }
+
+  // Play one round of the game
+  function playRound(index) {
+    // Stop if game is over
+    if (getGameStatus().gameOver === true) {
+      return;
+    }
+
+    // Check marked placed successfully
+    const success = Gameboard.placeMark(index, currentPlayer.getMark());
+
+    // Stop if marked was not placed succesfully
+    if (!success) {
+      return;
+    }
+
+    // Check if someone won
+    checkWinner();
+
+    // Check if there is a tie
+    if (!getGameStatus().gameOver) {
+      checkTie();
+    }
+
+    // Switch player;
+    if (!getGameStatus().gameOver) {
+      switchPlayer();
+    }
+  }
+
+  // Start game
+  function startGame(p1Name, p2Name) {
+    player1 = Player(p1Name, "X");
+    player2 = Player(p2Name, "O");
+    currentPlayer = player1;
+    gameOver = false;
+    winner = null;
+  }
+
+  // Get status of the game
+  function getGameStatus() {
+    const status = {
+      gameOver: gameOver,
+      winner: winner,
+      currentPlayer: currentPlayer,
+    };
+    return status;
+  }
+
+  // Get current player
+  function getCurrentPlayer() {
+    return currentPlayer;
+  }
+
+  // Restart game
+  function resetGame() {
+    Gameboard.clearBoard();
+    gameOver = false;
+    winner = null;
+    currentPlayer = player1;
+  }
 
   return {
-    startGame: function (p1Name, p2Name) {
-      player1 = Player(p1Name, "X");
-      player2 = Player(p2Name, "O");
-    },
-    checkWinner: checkWinner,
+    startGame: startGame,
+    playRound: playRound,
+    getGameStatus: getGameStatus,
+    resetGame: resetGame,
+    getCurrentPlayer: getCurrentPlayer,
   };
-  // playRound(index)
-  // getCurrentPlayer()
-  // getGameStatus()
-  // resetGame()
 })();
-
-GameController.startGame("Tom", "Hardy");
-GameController.checkWinner();

@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Courier New", monospace;
+  background-color: #282828;
+  color: #ebdbb2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 400px 1fr;
+  grid-template-rows: auto 400px auto;
+  gap: 20px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.result-container {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #fabd2f;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-container {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  background-color: #3c3836;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.board-square {
+  background-color: #504945;
+  border: 2px solid #665c54;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.board-square:hover:not(.filled) {
+  background-color: #665c54;
+  border-color: #7c6f64;
+}
+
+.board-square.filled {
+  cursor: not-allowed;
+}
+
+.board-square.x {
+  color: #fb4934;
+}
+
+.board-square.o {
+  color: #83a598;
+}
+
+.controls-container {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.player-inputs {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+}
+
+.player-input {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 14px;
+  color: #d5c4a1;
+}
+
+input {
+  padding: 10px;
+  background-color: #3c3836;
+  border: 2px solid #665c54;
+  border-radius: 4px;
+  color: #ebdbb2;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #fabd2f;
+}
+
+.buttons-container {
+  display: flex;
+  gap: 15px;
+}
+
+button {
+  flex: 1;
+  padding: 12px 24px;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#start-game {
+  background-color: #b8bb26;
+  color: #282828;
+}
+
+#start-game:hover {
+  background-color: #98971a;
+}
+
+#restart-game {
+  background-color: #fe8019;
+  color: #282828;
+}
+
+#restart-game:hover {
+  background-color: #d65d0e;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.current-player {
+  text-align: center;
+  color: #d5c4a1;
+  font-size: 18px;
+}

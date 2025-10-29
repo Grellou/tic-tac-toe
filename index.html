@@ -7,6 +7,56 @@
     <link href="style.css" rel="stylesheet" />
   </head>
   <body>
+    <!-- RESULT -->
+    <div class="container">
+      <div class="result-container" id="result-container"></div>
+
+      <!-- BOARD -->
+      <div class="board-container" id="board-container">
+        <div class="board-square" data-index="0"></div>
+        <div class="board-square" data-index="1"></div>
+        <div class="board-square" data-index="2"></div>
+        <div class="board-square" data-index="3"></div>
+        <div class="board-square" data-index="4"></div>
+        <div class="board-square" data-index="5"></div>
+        <div class="board-square" data-index="6"></div>
+        <div class="board-square" data-index="7"></div>
+        <div class="board-square" data-index="8"></div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="controls-container">
+        <div class="current-player" id="current-player">
+          Enter player name and click Start
+        </div>
+
+        <div class="player-inputs">
+          <div class="player-input">
+            <label for="player1-name">Player 1 (X)</label>
+            <input
+              type="text"
+              id="player1-name"
+              placeholder="Player 1"
+              value="Player 1"
+            />
+          </div>
+          <div class="player-input">
+            <label for="player2-name">Player 2 (O)</label>
+            <input
+              type="text"
+              id="player2-name"
+              placeholder="Player 2"
+              value="Player 2"
+            />
+          </div>
+        </div>
+
+        <div class="buttons-container">
+          <button type="button" id="start-game">Start Game</button>
+          <button type="button" id="restart-game">Restart</button>
+        </div>
+      </div>
+    </div>
     <script src="script.js"></script>
   </body>
 </html>
